@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Supermarkt Imperium">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:title" content="Supermarkt Imperium">
 <meta property="og:description" content="Vom Obststand zum Supermarkt-Imperium – Idle-Spiel ohne Werbung.">
 <meta property="og:image" content="icon-512.png">
@@ -27,9 +27,9 @@
    LAYOUT: lila Leiste oben, darunter Filialleiter und drei Knöpfe, ×2 unten links, drei Knöpfe unten rechts */
 :root{color-scheme:light;--pur:#5b3fe0;--pur2:#6c52f2;--purd:#3f27b0;--ink:#2b2550;--muted:#7b7794;--green:#3cb043;--greend:#2a8a31;--cyan:#21b5f5;--cyand:#1386c6;--gem:#22c3f0;--gemd:#1393bd;--red:#e5483d;--orange:#ff8a2a;--bg:#eeeef6}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;background:#8fd16a;font-family:'Fredoka','Baloo 2',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+html,body{margin:0;height:100%;min-height:100lvh;overflow:hidden;background:#8fd16a;font-family:'Fredoka','Baloo 2',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
-#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#cv{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;display:block;touch-action:none}
 .ic{width:24px;height:24px;fill:currentColor;flex:none;display:block}
 .ic.sm{width:14px;height:14px;display:inline-block;vertical-align:-2px;margin-right:3px}
 /* Leiste oben */
@@ -1150,7 +1150,10 @@ function P(x,y,z=0){return [(x-y)*K1,(x+y)*0.5-z];}
 function isoToWorld(sx,sy){return {x:sy+sx/(2*K1),y:sy-sx/(2*K1)};}
 const screenToIso=(px,py)=>({x:(px-VW/2)/CAM.z+CAM.x,y:(py-VH/2)/CAM.z+CAM.y});
 const ISOB={x0:-1480,x1:1560,y0:-940,y1:1180};
-function resize(){DPR=Math.min(window.devicePixelRatio||1,2.5);VW=window.innerWidth;VH=window.innerHeight;cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);clampCam();}
+/* Bildschirmgröße robust bestimmen (iOS meldet nach dem Start als Web-App manchmal eine zu kleine Höhe) */
+function screenSize(){cv.style.height='';const b=cv.getBoundingClientRect(),vv=window.visualViewport;
+  const w=Math.max(b.width||0,window.innerWidth,vv?vv.width:0),h=Math.max(b.height||0,window.innerHeight,vv?vv.height:0,document.documentElement.clientHeight);return [Math.round(w),Math.round(h)];}
+function resize(){DPR=Math.min(window.devicePixelRatio||1,2.5);[VW,VH]=screenSize();cv.style.height=VH+'px';cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);clampCam();}
 /* Nicht so weit rauszoomen, dass man die ganze Stadt auf einmal sieht (wie im Original) */
 function minZoom(){if(DEV.free)return 0.1;return Math.max(0.3,Math.sqrt(VW*VH/0.95e6),Math.min(VW/(ISOB.x1-ISOB.x0),VH/(ISOB.y1-ISOB.y0)));}
 function clampCam(){CAM.z=clamp(CAM.z,minZoom(),2.4);const hw=VW/2/CAM.z,hh=VH/2/CAM.z;
@@ -2831,7 +2834,8 @@ function frame(t){const dt=Math.min(0.05,(t-last)/1000);last=t;
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=now();save();if(AU.ctx)AU.ctx.suspend();AU.pauseEl();if(SONG.el&&!SONG.el.paused)SONG.el.pause();}
   else{if(hiddenAt){const away=now()-hiddenAt;hiddenAt=0;handleAway(away,true);updateHUD(true);}if(AU.ctx)AU.ctx.resume();songPlay();last=performance.now();}});
 window.addEventListener('pagehide',save);
-window.addEventListener('resize',resize);
+window.addEventListener('resize',resize);window.addEventListener('orientationchange',()=>setTimeout(resize,250));if(window.visualViewport)visualViewport.addEventListener('resize',resize);
+for(const t of [300,1000,2500])setTimeout(resize,t);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(resize,200);});
 ['pointerdown','pointerup','touchstart','touchend','mousedown','click','keydown'].forEach(ev=>document.addEventListener(ev,()=>AU.init(),{passive:true,capture:true}));
 
 const had=loadSave();if(location.search.indexOf('notut')>=0){S.tut=99;S.welcomed=1;}
