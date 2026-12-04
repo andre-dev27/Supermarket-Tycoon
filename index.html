@@ -317,17 +317,17 @@ const REGREQ=[-1,-1,1,2,4,5,6,7];
 const BOOST=[1,2,4,8,20,50,120,300,700,1600,4000,10000];
 const CITIES=[
   {name:'Wohngebiet',X:0,desc:'Eine ruhige Gegend. Die Kunden kaufen nur das Nötigste.',th:{grass:'#b5d556',grass2:'#a7c94b',wall:'#eea24c',wallD:'#c8683c',trim:'#ffffff',floorA:'#ecd5b6',floorB:'#e2c8a4',lot:'#7a5d5f',street:'#735759',walk:'#ddd5d0',tree:'#4f9e3c',bld:['#e9a46b','#d9785a','#f2c58a','#c8d6e6']}},
-  {name:'Kleines Dorf',X:3e12,desc:'Mehr Leute, mehr Wünsche – und mehr Umsatz.',th:{grass:'#86c964',grass2:'#74b752',wall:'#b5653d',wallD:'#8a4a2a',trim:'#fff4e6',floorA:'#f5eee2',floorB:'#e8dcc8',lot:'#76595b',street:'#6f5456',walk:'#dcd8d2',tree:'#3f8f37',bld:['#d9a06b','#f2d0a0','#c96a4a','#e8c8a8']}},
-  {name:'Kleinstadt',X:2e17,desc:'Viele Einwohner, die gern Geld ausgeben.',th:{grass:'#88cc6a',grass2:'#76ba58',wall:'#d4673f',wallD:'#a84c2c',trim:'#fff4e6',floorA:'#f6f0e6',floorB:'#ebe1d0',lot:'#76595b',street:'#6f5456',walk:'#dcd8d2',tree:'#3f8f37',bld:['#e9a46b','#c8d6e6','#f2c58a','#a8c8a0']}},
-  {name:'Miami Beach',X:5e21,desc:'Touristen mit dicken Geldbörsen.',th:{grass:'#f0d898',grass2:'#e6c97c',wall:'#2ec4b6',wallD:'#1e8f85',trim:'#ffffff',floorA:'#f8f5ee',floorB:'#e9f1ee',lot:'#76595b',street:'#6f5456',walk:'#efe3c4',tree:'#3fa35c',palm:1,bld:['#ff9ec4','#7fd8e8','#fff0b0','#ffb080']}},
-  {name:'Beverly Hills',X:5e23,desc:'Eine der reichsten Gegenden der Welt.',th:{grass:'#7fcf7a',grass2:'#6bbd67',wall:'#f2ece0',wallD:'#bfb29a',trim:'#7b6a4f',floorA:'#faf7f1',floorB:'#eee7da',lot:'#76595b',street:'#6f5456',walk:'#e2ddd2',tree:'#2f8a3e',palm:1,bld:['#f5f0e6','#e8dcc0','#d6e8f0','#f0e0e8']}},
-  {name:'Paris',X:2e25,desc:'Die Stadt der Lichter – hier machst du ein Vermögen.',th:{grass:'#8ccc74',grass2:'#79b962',wall:'#cdb895',wallD:'#9f8a66',trim:'#3e5266',floorA:'#f7f2ea',floorB:'#ebe2d4',lot:'#76595b',street:'#6f5456',walk:'#d6d0c4',tree:'#4a8f3a',bld:['#e0d0b0','#d6c8a8','#e8dcc4','#c8b890']}},
-  {name:'London',X:2e26,desc:'Eine Weltstadt mit unzähligen Kunden.',th:{grass:'#6fae5b',grass2:'#5e9b4c',wall:'#a8433a',wallD:'#7c2e27',trim:'#f2ead8',floorA:'#f4efe6',floorB:'#e4dccd',lot:'#76595b',street:'#6f5456',walk:'#cfd3d6',tree:'#3b7a32',bld:['#a8433a','#c8b090','#8a8a8a','#b85a4a']}},
-  {name:'Tokio',X:3e27,desc:'Das Land der aufgehenden Sonne liebt Shopping.',th:{grass:'#9bd38a',grass2:'#87c477',wall:'#f4f4f4',wallD:'#c9ccd0',trim:'#d93a3a',floorA:'#fbfbfb',floorB:'#eceef2',lot:'#76595b',street:'#6f5456',walk:'#e3e5e8',tree:'#e88fb0',bld:['#f0f0f0','#ffd0d8','#d0e0f0','#e8e8d0']}},
-  {name:'Hongkong',X:3e28,desc:'Leuchtreklame, Hochhäuser und Kunden ohne Ende.',th:{grass:'#6ea86b',grass2:'#5c9659',wall:'#263646',wallD:'#18232e',trim:'#ff4f9a',floorA:'#f2f3f6',floorB:'#e2e6ec',lot:'#76595b',street:'#6f5456',walk:'#c4cad0',tree:'#2f7a45',bld:['#3a4a5a','#5a6a7a','#2a3a4a','#4a5a6a']}},
-  {name:'New York',X:4e29,desc:'Die Stadt, die niemals schläft – und niemals aufhört zu kaufen.',th:{grass:'#7fb86a',grass2:'#6da658',wall:'#5c6b7a',wallD:'#3e4955',trim:'#ffcf3f',floorA:'#f4f4f2',floorB:'#e4e5e2',lot:'#76595b',street:'#6f5456',walk:'#c9cccf',tree:'#3f7f39',taxi:1,bld:['#8a7060','#a89080','#6a7a8a','#c0a080']}},
-  {name:'Mond',X:5e30,desc:'Der erste Supermarkt auf dem Mond!',th:{grass:'#b8bcc3',grass2:'#a5aab2',wall:'#e9edf2',wallD:'#aeb6c0',trim:'#3d6fd1',floorA:'#f7f8fa',floorB:'#e6e9ee',lot:'#8a9099',street:'#767c85',walk:'#cdd1d7',tree:'#9aa1aa',rock:1,bld:['#e8ecf0','#d0d8e0','#c0c8d0','#f0f4f8']}},
-  {name:'Mars',X:6e31,desc:'Zwei Planeten, ein Imperium.',th:{grass:'#c86a40',grass2:'#b65c34',wall:'#f1e3d3',wallD:'#c4a98e',trim:'#d1452b',floorA:'#faf4ec',floorB:'#efe3d4',lot:'#8e5a44',street:'#7a4a36',walk:'#d9b8a0',tree:'#a4583a',rock:1,bld:['#f0e0d0','#e0c8b0','#d8b8a0','#f8ece0']}}
+  {name:'Kleines Dorf',X:1e13,desc:'Mehr Leute, mehr Wünsche – und mehr Umsatz.',th:{grass:'#86c964',grass2:'#74b752',wall:'#b5653d',wallD:'#8a4a2a',trim:'#fff4e6',floorA:'#f5eee2',floorB:'#e8dcc8',lot:'#76595b',street:'#6f5456',walk:'#dcd8d2',tree:'#3f8f37',bld:['#d9a06b','#f2d0a0','#c96a4a','#e8c8a8']}},
+  {name:'Kleinstadt',X:3e15,desc:'Viele Einwohner, die gern Geld ausgeben.',th:{grass:'#88cc6a',grass2:'#76ba58',wall:'#d4673f',wallD:'#a84c2c',trim:'#fff4e6',floorA:'#f6f0e6',floorB:'#ebe1d0',lot:'#76595b',street:'#6f5456',walk:'#dcd8d2',tree:'#3f8f37',bld:['#e9a46b','#c8d6e6','#f2c58a','#a8c8a0']}},
+  {name:'Miami Beach',X:1e17,desc:'Touristen mit dicken Geldbörsen.',th:{grass:'#f0d898',grass2:'#e6c97c',wall:'#2ec4b6',wallD:'#1e8f85',trim:'#ffffff',floorA:'#f8f5ee',floorB:'#e9f1ee',lot:'#76595b',street:'#6f5456',walk:'#efe3c4',tree:'#3fa35c',palm:1,bld:['#ff9ec4','#7fd8e8','#fff0b0','#ffb080']}},
+  {name:'Beverly Hills',X:3e18,desc:'Eine der reichsten Gegenden der Welt.',th:{grass:'#7fcf7a',grass2:'#6bbd67',wall:'#f2ece0',wallD:'#bfb29a',trim:'#7b6a4f',floorA:'#faf7f1',floorB:'#eee7da',lot:'#76595b',street:'#6f5456',walk:'#e2ddd2',tree:'#2f8a3e',palm:1,bld:['#f5f0e6','#e8dcc0','#d6e8f0','#f0e0e8']}},
+  {name:'Paris',X:1e20,desc:'Die Stadt der Lichter – hier machst du ein Vermögen.',th:{grass:'#8ccc74',grass2:'#79b962',wall:'#cdb895',wallD:'#9f8a66',trim:'#3e5266',floorA:'#f7f2ea',floorB:'#ebe2d4',lot:'#76595b',street:'#6f5456',walk:'#d6d0c4',tree:'#4a8f3a',bld:['#e0d0b0','#d6c8a8','#e8dcc4','#c8b890']}},
+  {name:'London',X:3e21,desc:'Eine Weltstadt mit unzähligen Kunden.',th:{grass:'#6fae5b',grass2:'#5e9b4c',wall:'#a8433a',wallD:'#7c2e27',trim:'#f2ead8',floorA:'#f4efe6',floorB:'#e4dccd',lot:'#76595b',street:'#6f5456',walk:'#cfd3d6',tree:'#3b7a32',bld:['#a8433a','#c8b090','#8a8a8a','#b85a4a']}},
+  {name:'Tokio',X:1e23,desc:'Das Land der aufgehenden Sonne liebt Shopping.',th:{grass:'#9bd38a',grass2:'#87c477',wall:'#f4f4f4',wallD:'#c9ccd0',trim:'#d93a3a',floorA:'#fbfbfb',floorB:'#eceef2',lot:'#76595b',street:'#6f5456',walk:'#e3e5e8',tree:'#e88fb0',bld:['#f0f0f0','#ffd0d8','#d0e0f0','#e8e8d0']}},
+  {name:'Hongkong',X:3e24,desc:'Leuchtreklame, Hochhäuser und Kunden ohne Ende.',th:{grass:'#6ea86b',grass2:'#5c9659',wall:'#263646',wallD:'#18232e',trim:'#ff4f9a',floorA:'#f2f3f6',floorB:'#e2e6ec',lot:'#76595b',street:'#6f5456',walk:'#c4cad0',tree:'#2f7a45',bld:['#3a4a5a','#5a6a7a','#2a3a4a','#4a5a6a']}},
+  {name:'New York',X:1e26,desc:'Die Stadt, die niemals schläft – und niemals aufhört zu kaufen.',th:{grass:'#7fb86a',grass2:'#6da658',wall:'#5c6b7a',wallD:'#3e4955',trim:'#ffcf3f',floorA:'#f4f4f2',floorB:'#e4e5e2',lot:'#76595b',street:'#6f5456',walk:'#c9cccf',tree:'#3f7f39',taxi:1,bld:['#8a7060','#a89080','#6a7a8a','#c0a080']}},
+  {name:'Mond',X:3e27,desc:'Der erste Supermarkt auf dem Mond!',th:{grass:'#b8bcc3',grass2:'#a5aab2',wall:'#e9edf2',wallD:'#aeb6c0',trim:'#3d6fd1',floorA:'#f7f8fa',floorB:'#e6e9ee',lot:'#8a9099',street:'#767c85',walk:'#cdd1d7',tree:'#9aa1aa',rock:1,bld:['#e8ecf0','#d0d8e0','#c0c8d0','#f0f4f8']}},
+  {name:'Mars',X:1e29,desc:'Zwei Planeten, ein Imperium.',th:{grass:'#c86a40',grass2:'#b65c34',wall:'#f1e3d3',wallD:'#c4a98e',trim:'#d1452b',floorA:'#faf4ec',floorB:'#efe3d4',lot:'#8e5a44',street:'#7a4a36',walk:'#d9b8a0',tree:'#a4583a',rock:1,bld:['#f0e0d0','#e0c8b0','#d8b8a0','#f8ece0']}}
 ];
 const EPICS=[
   {id:'qual',name:'Qualitätssiegel',desc:'+25&nbsp;% auf alle Einnahmen',max:8,cost:l=>40+30*l},
@@ -396,7 +396,7 @@ function fmt(n){
   if(n<10) return (n%1>0.05?n.toFixed(1):Math.floor(n).toString()).replace('.',',');
   if(n<1e6) return thou(n);
   const [v,e]=splitNum(n);const s=e<SUF.length?SUF[e]:'e'+(e*3);
-  return (Math.floor(v*1000)/1000).toFixed(3).replace('.',',')+s;}
+  return (Math.floor(v*1000)/1000).toFixed(3).replace(/\.?0+$/,'').replace('.',',')+s;}
 function fmtBig(n){ // für die Leiste oben: Zahl + Wort
   if(n<1e6) return [thou(n),''];
   const [v,e]=splitNum(n);return [(Math.floor(v*1000)/1000).toFixed(3).replace('.',','),e<WORDS.length?WORDS[e]:'×10^'+(e*3)];}
@@ -450,7 +450,7 @@ function save(){S.seen=now();try{localStorage.setItem(SAVE_KEY,JSON.stringify(S)
 const KC=c=>Math.pow(100,c);
 /* Preise sind in jeder Stadt gleich (wie im Original), dafür vervielfacht jede Stadt das Einkommen */
 const CITYMUL=[1,3,10,30,100,300,1e3,3e3,1e4,3e4,1e5,3e5];
-const ECO={g:1.04,G:1.085,c:0.005,h:0.1,sl:0.01};
+const ECO={g:1.035,G:1.085,c:0.03,ci:2,p:1,h:0.1,sl:0.01};
 const cityVal=()=>CITYMUL[S.city];
 const qualMul=()=>1+0.25*S.epic.qual;
 const boostOn=k=>S.boost[k]>now();
@@ -458,11 +458,11 @@ const campOn=()=>S.boost.camp>now();
 function tierOf(L){let t=0;for(let k=0;k<PLV.length;k++) if(L>=PLV[k]) t=k;return t;}
 function activeTier(i){const d=S.depts[i],t=tierOf(d.lvl);return d.prod>=0&&d.prod<=t?d.prod:t;}
 function nextTierLv(L){for(const v of PLV) if(L<v) return v;return null;}
-function lvlValMul(L){return L*Math.pow(ECO.g,L-1);}
+function lvlValMul(L){return Math.pow(L,ECO.p)*Math.pow(ECO.g,L-1);}
 function deptValue(i,L=S.depts[i].lvl,t=activeTier(i)){return L<=0?0:DEPTS[i].V*lvlValMul(L)*PMUL[t]*cityVal()*qualMul();}
 /* Grund-Ertrag einer Abteilung pro Minute auf Level 1 mit einem Mitarbeiter */
 function revBase(i){return DEPTS[i].V*60/DEPTS[i].s;}
-function lvlBase(i){return ECO.c*revBase(i);}
+function lvlBase(i){return ECO.c*Math.pow(ECO.ci,i)*revBase(i);}
 function lvlCostN(i,n){const L=S.depts[i].lvl,G=ECO.G;return lvlBase(i)*Math.pow(G,L-1)*(Math.pow(G,n)-1)/(G-1);}
 function lvlMaxN(i){const L=S.depts[i].lvl,G=ECO.G;const a=lvlBase(i)*Math.pow(G,L-1);const n=Math.floor(Math.log(S.cash*(G-1)/a+1)/Math.log(G));return clamp(n,0,MAXLVL-L);}
 function buyN(i){const L=S.depts[i].lvl;return S.buyMode===0?Math.max(1,lvlMaxN(i)):Math.max(1,Math.min(S.buyMode,MAXLVL-L));}
@@ -1007,7 +1007,7 @@ const OFFICE={x0:-150,x1:8,y0:520,y1:700};
 const CARK_E=['sedan','sedan','sedan','hatch','hatch','suv','pickup','classic','mini','muscle','sport'],CARK_S=['pod','pod','pod','sport'];
 const CARK={get length(){return carKinds().length;}};function carKinds(){return S&&S.city>=10?CARK_S:CARK_E;}
 const R={vans:[],wk:null,cars:[],cust:[],traffic:[],depts:[],regs:[],spots:[],float:[],spawnT:1,trafficT:2,vip:null,vipT:90,time:0,ev:[],lostEv:[],parkFullT:0,doorT:0,pendingDaily:false};
-function resetSim(){R.tok=DEPTS.map(()=>1);R.peds=null;R.vans=[];R.wk=null;R.cars=[];R.cust=[];R.traffic=[];R.float=[];R.vip=null;R.depts=DEPTS.map(()=>({servers:[],queue:[]}));R.regs=[];R.spots=[];syncSim();R.spawnT=0.5;R.ev=[];R.lostEv=[];}
+function resetSim(){R.t0=R.time||0;R.tok=DEPTS.map(()=>1);R.peds=null;R.vans=[];R.wk=null;R.cars=[];R.cust=[];R.traffic=[];R.float=[];R.vip=null;R.depts=DEPTS.map(()=>({servers:[],queue:[]}));R.regs=[];R.spots=[];syncSim();R.spawnT=0.5;R.ev=[];R.lostEv=[];}
 function syncSim(){
   DEPTS.forEach((d,i)=>{const rd=R.depts[i];while(rd.servers.length<S.depts[i].emp)rd.servers.push(null);pullQueue(i);});
   while(R.regs.length<S.regs)R.regs.push({cur:null,q:[]});
@@ -2684,7 +2684,8 @@ mbox.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||b.
 let hudLast=0;
 function updateHUD(force){const t=performance.now();if(!force&&t-hudLast<150)return;hudLast=t;
   const [cn,cw]=fmtBig(S.cash);$('#cashNum').textContent=cn;$('#cashWord').textContent=cw;
-  const lr=Math.max(liveRate(),R.time<40?analytic().rate*(campOn()?2:1):0)*60;
+  // bis genug echte Verkäufe gemessen sind (nach Start/Umbau), den erwarteten Wert zeigen statt „0/min“
+  const an=analytic(),warm=R.time-(R.t0||0)<liveWin()+an.T;const lr=(warm?Math.max(liveRate(),an.rate*(campOn()?2:1)):liveRate())*60;
   $('#rateNum').textContent=fmt(lr)+'/min';
   $('#gemNum').textContent=S.gems;
   const on=campOn();$('#campBtn').classList.toggle('on',on);const ct=on?dur(S.boost.camp-now()):'START';const ctEl=$('#campTime');if(ctEl.textContent!==ct)ctEl.textContent=ct;
