@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://dedas-garden.github.io/Supermarket-Tycoon/"><b>▶ Jetzt spielen</b></a>
+  <a href="https://andre-dev27.github.io/Supermarket-Tycoon/"><b>▶ Jetzt spielen</b></a>
 </p>
 
 <p align="center">
