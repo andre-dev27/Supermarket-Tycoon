@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="logo.svg" width="160" alt="Supermarkt Imperium Logo">
+  <img src="logo.png" width="160" alt="Supermarkt Imperium Logo">
 </p>
 
 <h1 align="center">Supermarkt Imperium</h1>
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://andre-dev27.github.io/Supermarket-Tycoon/"><b>▶ Jetzt spielen</b></a>
+  <a href="https://dedas-garden.github.io/Supermarket-Tycoon/"><b>▶ Jetzt spielen</b></a>
 </p>
 
 <p align="center">
@@ -31,8 +31,10 @@ Du startest mit einem einzigen Obststand und einem kleinen Parkplatz. Kunden fah
 - **Bis zu 8 Kassen** – ist die Schlange zu lang, gehen die Kunden wütend nach Hause
 - **Lebendige Stadt** – Verkehr, Fußgänger, Geldtransporter und ein VIP-Taxi
 - **Tutorial** mit Marketing-Berater Bruno
-- **Eigene Musik** – wähle ein Lied vom Handy, das in Dauerschleife läuft
-- **Speichert automatisch** im Browser, auch offline weiterspielbar, solange die Seite geladen ist
+- **Eigene Musik** – mehrere Lieder vom Handy als Playlist in Dauerschleife (nacheinander oder zufällig)
+- **Jahreszeiten** – im Dezember Schnee, Weihnachtsbaum, Lichterketten und Mützen fürs Personal, im Herbst bunte Bäume und Kürbisse, im Frühling Blüten
+- **Offline spielbar** – nach dem ersten Öffnen startet das Spiel auch ohne Internet
+- **Speichert automatisch** im Browser
 
 ## Spielen
 
@@ -51,14 +53,17 @@ Der Spielstand wird im Browser auf deinem Gerät gespeichert. Updates des Spiels
 | Datei | Inhalt |
 |---|---|
 | `index.html` | das komplette Spiel in einer Datei |
-| `logo.svg`, `icon-*.png`, `apple-touch-icon.png`, `favicon.png` | Logo und App-Symbole |
+| `logo.png`, `icon-*.png`, `apple-touch-icon.png`, `favicon.png` | Logo und App-Symbole |
 | `manifest.webmanifest` | macht das Spiel als App installierbar |
+| `sw.js` | Offline-Modus: speichert das Spiel auf dem Gerät |
 | `404.html` | leitet falsche Adressen zum Spiel weiter |
 | `.nojekyll` | sorgt dafür, dass GitHub Pages die Dateien unverändert ausliefert |
 
 ## Update einspielen
 
-Neue `index.html` hochladen und die alte ersetzen („Add file“ → „Upload files“ → „Commit changes“). Nach 1–2 Minuten ist die neue Version online, Spielstände bleiben erhalten.
+Neue `index.html` hochladen und die alte ersetzen („Add file“ → „Upload files“ → „Commit changes“). Nach 1–2 Minuten ist die neue Version online, Spielstände bleiben erhalten. Wer das Spiel offline nutzt, bekommt das Update beim nächsten Öffnen mit Internet.
+
+In `sw.js` steht oben eine Versionsnummer (`si-v25`). Wenn sich Logo oder Symbole ändern, diese Nummer erhöhen, damit alle Geräte die neuen Bilder holen.
 
 ## Hinweis
 

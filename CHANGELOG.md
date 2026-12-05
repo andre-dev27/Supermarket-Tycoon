@@ -1,5 +1,12 @@
 # Änderungen
 
+## 1.1.0 – Dezember 2026
+- Jahreszeiten: Weihnachten mit Schnee, Schneefall, Weihnachtsbaum, Schneemann, Lichterketten, Kranz und Weihnachtsmützen; Winter, Frühling (Blüten), Herbst (bunte Bäume, Kürbisse ab Mitte Oktober)
+- Jahreszeit stellt sich automatisch nach Datum um, kann in den Einstellungen auch fest gewählt werden
+- Eigene Musik als Playlist: mehrere Lieder, nacheinander oder zufällig, in Dauerschleife; Reihenfolge änderbar
+- Offline spielbar (Service Worker `sw.js`)
+- Neues Logo (Supermarkt mit Krone, Markise und Münzen) und neue App-Symbole
+
 ## 1.0.0 – Dezember 2026
 - Neuer Name: **Supermarkt Imperium** (vorher „Markt Mogul“), eigenes Logo und App-Symbol
 - Kann wie eine App auf dem Startbildschirm installiert werden
