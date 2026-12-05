@@ -697,13 +697,17 @@ function blossom(sx,sy,s){const se=season();if(se==='spring'){const c=['#ffd1e0'
 function snowLid(x,y,w,d,z){if(snowy())ibox(x+2,y+2,w-4,d-4,1.6,'#f4f7fa',z,'#ffffff','#e6edf2','#d9e2e9');}
 
 /* ---------- Schneefall (Bildschirm-Ebene) ---------- */
-const FLAKES=[];
-function drawSnowfall(){if(!snowy())return;if(!FLAKES.length)for(let k=0;k<110;k++)FLAKES.push({x:Math.random(),y:Math.random(),r:0.8+Math.random()*1.8,v:0.03+Math.random()*0.05,p:Math.random()*6});
-  ctx.save();ctx.setTransform(1,0,0,1,0,0);const W=cv.width,H=cv.height,t=R.time,d=(typeof DPR!=='undefined'?DPR:1);
-  for(const f of FLAKES){const y=((f.y+t*f.v)%1)*H,x=((f.x+Math.sin(t*0.6+f.p)*0.012)%1+1)%1*W,r=f.r*d;
-    ctx.fillStyle='rgba(120,145,180,.28)';ctx.beginPath();ctx.arc(x+0.6*d,y+0.6*d,r+0.7*d,0,7);ctx.fill();
-    ctx.fillStyle='rgba(255,255,255,.95)';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();}
-  ctx.restore();}
+/* Schneefall hängt an der Welt (nicht am Bildschirm): beim Verschieben und Zoomen bleibt er an seinem Ort */
+const FLAKES=[],FTS=520;
+function drawSnowfall(){if(!snowy())return;if(!FLAKES.length)for(let k=0;k<46;k++)FLAKES.push({x:Math.random()*FTS,y:Math.random()*FTS,r:1.4+Math.random()*2.2,v:26+Math.random()*30,p:Math.random()*6});
+  const t=R.time,tx0=Math.floor((VB.x0-20)/FTS),tx1=Math.floor((VB.x1+20)/FTS),ty0=Math.floor((VB.y0-20)/FTS),ty1=Math.floor((VB.y1+20)/FTS);
+  if((tx1-tx0+1)*(ty1-ty0+1)>60)return;
+  const mr=0.7/CAM.z;ctx.fillStyle='rgba(255,255,255,.95)';ctx.strokeStyle='rgba(110,135,170,.35)';ctx.lineWidth=Math.max(0.6,0.9/CAM.z);
+  ctx.beginPath();
+  for(let tx=tx0;tx<=tx1;tx++)for(let ty=ty0;ty<=ty1;ty++){const bx=tx*FTS,by=ty*FTS;
+    for(const f of FLAKES){const x=bx+f.x+Math.sin(t*0.6+f.p)*7,y=by+((f.y+t*f.v)%FTS);
+      if(x<VB.x0-6||x>VB.x1+6||y<VB.y0-6||y>VB.y1+6)continue;const r=Math.max(f.r,mr);ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,7);}}
+  ctx.stroke();ctx.fill();}
 
 /* ---------- Weihnachtsdeko ---------- */
 const LIGHTC=['#ff4d4d','#ffd23f','#4cbf6b','#3d8fe0','#ff8fc8'];
