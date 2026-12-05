@@ -5,6 +5,7 @@
 - Jahreszeit stellt sich automatisch nach Datum um, kann in den Einstellungen auch fest gewählt werden
 - Eigene Musik als Playlist: mehrere Lieder, nacheinander oder zufällig, in Dauerschleife; Reihenfolge änderbar
 - Offline spielbar (Service Worker `sw.js`)
+- Kein graues Nichts mehr am Kartenrand: Die Stadt geht mit Häusern, Bäumen und Straßen weiter (Miami: Meer, Hongkong: Hafen)
 - Neues Logo (Supermarkt mit Krone, Markise und Münzen) und neue App-Symbole
 
 ## 1.0.0 – Dezember 2026

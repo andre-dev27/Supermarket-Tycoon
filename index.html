@@ -1307,13 +1307,14 @@ function initCam(){const nb=nextBuild();let x1=storeR(),y0=storeB();if(nb>=0){co
   if(VW<VH){CAM.z=VW/560;CAM.x-=70;CAM.y-=40;}else CAM.z=clamp(Math.min(VW*0.9/(sx1-sx0),VH*0.84/(sy1-sy0)),0.72,Math.min(VH/720,VW/1100));
   clampCam();}
 /* Hintergrund außerhalb der Stadtplatte */
-function drawBackdrop(sk){const g=ctx.createLinearGradient(0,0,0,cv.height);
+function drawBackdrop(sk,th){const g=ctx.createLinearGradient(0,0,0,cv.height);
   if(sk){g.addColorStop(0,sk.top);g.addColorStop(1,sk.bot);ctx.fillStyle=g;ctx.fillRect(0,0,cv.width,cv.height);ctx.fillStyle='rgba(255,255,255,.8)';
     for(let k=0;k<70;k++){const x=(k*397%997)/997*cv.width,y=(k*613%991)/991*cv.height,s=(k%5===0?2.2:1.2)*DPR;ctx.globalAlpha=sk.stars*(0.5+0.5*Math.sin(R.time*2+k));ctx.fillRect(x,y,s,s);}ctx.globalAlpha=1;}
-  else{g.addColorStop(0,'#c3c6cb');g.addColorStop(1,'#8f949b');ctx.fillStyle=g;ctx.fillRect(0,0,cv.width,cv.height);}}
+  else{ctx.fillStyle=th?th.grass:'#9ec46a';ctx.fillRect(0,0,cv.width,cv.height);}}
 function platePath(){const p=PLATE,c=[P(p.x0,p.y0),P(p.x1,p.y0),P(p.x1,p.y1),P(p.x0,p.y1)];ctx.beginPath();ctx.moveTo(c[0][0],c[0][1]);for(const q of c.slice(1))ctx.lineTo(q[0],q[1]);ctx.closePath();}
 /* die Platte mit sichtbarer Kante (wie ein Diorama) */
-function drawPlate(th){const p=PLATE,T=26,ed=th.walk||'#ddd5d0';
+function drawPlate(th,sc){const p=PLATE,T=26,ed=th.walk||'#ddd5d0';
+  if(!sc.sky){for(const g of sc.og)if(!g.x||vis(g.x,g.y,g.r))g.f();for(const o of sc.ofar)if(vis(o.x,o.y,o.r))o.f();platePath();ctx.fillStyle=th.grass;ctx.fill();return;}
   poly([P(p.x0,p.y1,0),P(p.x1,p.y1,0),P(p.x1,p.y1,-T),P(p.x0,p.y1,-T)],shade(ed,-0.22));
   poly([P(p.x1,p.y0,0),P(p.x1,p.y1,0),P(p.x1,p.y1,-T),P(p.x1,p.y0,-T)],shade(ed,-0.36));
   platePath();ctx.fillStyle=th.grass;ctx.fill();}
@@ -1460,10 +1461,10 @@ function bubble(sx,sy,col,txt){const b=Math.sin(R.time*5)*2.5;ctx.fillStyle='rgb
   ctx.fillStyle=col;ctx.beginPath();ctx.arc(sx,sy+b,11.5,0,7);ctx.fill();font(18);ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,sx,sy+b+1.5);}
 function draw(){if(!T.focus)clampCam();
   const c=S.city,th=seasonTheme(CITIES[c].th,c),sc=sceneOf(c);FP.R=storeR();FP.B=storeB();
-  ctx.setTransform(1,0,0,1,0,0);drawBackdrop(sc.sky);
+  ctx.setTransform(1,0,0,1,0,0);drawBackdrop(sc.sky,th);
   const z=CAM.z*DPR;ctx.setTransform(z,0,0,z,(VW/2-CAM.x*CAM.z)*DPR,(VH/2-CAM.y*CAM.z)*DPR);
   VB={x0:CAM.x-VW/2/CAM.z,x1:CAM.x+VW/2/CAM.z,y0:CAM.y-VH/2/CAM.z,y1:CAM.y+VH/2/CAM.z};
-  drawPlate(th);
+  drawPlate(th,sc);
   ctx.save();platePath();ctx.clip();
   for(const g of sc.g)if(!g.x||vis(g.x,g.y,g.r))g.f();
   drawGround(th);
@@ -1485,6 +1486,7 @@ function draw(){if(!T.focus)clampCam();
   for(const t of R.traffic){if(vis(t.x,t.y,100)&&onPlate(t.x,t.y,-4))L.push({k:t.x+t.y,f:()=>edgeFade(t.x,()=>icar(t.x,t.y,t.dir||0,t.col,t.kind||(t.col==='#f6c21c'?'taxi':t.ck)))});}
   if(R.vip&&onPlate(R.vip.x,R.vip.y,-4)){const v=R.vip;L.push({k:v.x+v.y,f:()=>edgeFade(v.x,()=>icar(v.x,v.y,v.dir,'#e8b923','car'))});}
   L.sort((a,b)=>a.k-b.k);for(const o of L)o.f();
+  if(sc.onear)for(const o of sc.onear)if(vis(o.x,o.y,o.r))o.f();
   drawThoughts();
   // Hinweise
   for(let i=0;i<DEPTS.length;i++){const g=geo(i),d=S.depts[i];
@@ -1924,9 +1926,42 @@ function buildScene(c){
   // Laternen entlang der Gehwege
   if(c<10){for(let x=-1300;x<=1700;x+=180){if(x>-680&&x<-520)continue;add(x,1272,()=>lampS(x,1272));}
     for(let x=-1300;x<=1700;x+=200){if(x>-680&&x<-520)continue;add(x,BY+58,()=>lampS(x,BY+58));}}
-  {const m=8;for(let k=It.length-1;k>=0;k--){const o=It[k];if(o.x<PLATE.x0+m||o.x>PLATE.x1-m||o.y<PLATE.y0+m||o.y>PLATE.y1-m)It.splice(k,1);}}
+  const OUT=[],OG=[];
+  {const m=8;for(let k=It.length-1;k>=0;k--){const o=It[k];if(o.x<PLATE.x0+m||o.x>PLATE.x1-m||o.y<PLATE.y0+m||o.y>PLATE.y1-m){It.splice(k,1);if(c<10&&!o.tr)OUT.push(o);}}}
+  if(c<10)buildOuter(c,th,OUT,OG);
+  const isNear=o=>(o.x>PLATE.x1&&o.y>=PLATE.y0)||(o.y>PLATE.y1&&o.x>=PLATE.x0);
   const bk=It.filter(o=>!o.fr).sort((a,b)=>a.k-b.k),fr=It.filter(o=>o.fr);
-  return {g:G,back:bk,front:fr,sky};
+  return {g:G,back:bk,front:fr,sky,og:OG,ofar:OUT.filter(o=>!isNear(o)).sort((a,b)=>a.k-b.k),onear:OUT.filter(isNear).sort((a,b)=>a.k-b.k)};
+}
+
+/* Umland rund um die Stadtplatte: statt grauem Nichts geht die Stadt weiter */
+function buildOuter(c,th,OUT,OG){
+  const ro=srnd(9100+c*131),SZ=170,P0=PLATE;
+  const add=(x,y,f,k,rad)=>OUT.push({x,y,k:k===undefined?x+y:k,f,r:rad||170});
+  const B=(o,fn)=>add(o.x+o.w/2,o.y+o.d/2,fn,o.x+o.w/2+o.y+o.d/2,Math.max(170,(o.h||60)+120));
+  const gnd=(f,x,y,rad)=>OG.push({f,x,y,r:rad||400});
+  const taken=OUT.map(o=>[o.x,o.y]);
+  const sea=c===3?(x,y)=>y>1372:c===8?(x,y)=>y<BY-70:()=>false;
+  if(c===3){gnd(()=>{gq(-3200,1372,3600,1404,'#e9d4a0');water(-3200,1404,3600,3400,'#2fb3d6','rgba(255,255,255,.75)');},null);}
+  if(c===8){gnd(()=>water(-3200,-3400,3600,BY-70,'#2b6f9c','rgba(255,255,255,.45)'),null);}
+  // Straßen laufen über den Rand hinaus weiter
+  gnd(()=>{const W=th.walk,St=th.street,Cb=shade(W,-0.14);
+    for(const [a,b] of [[-3200,P0.x0+2],[P0.x1-2,3600]]){
+      gq(a,1132,b,1160,W);gq(a,1157,b,1160,Cb);gq(a,1160,b,1256,St);gq(a,1256,b,1282,W);gq(a,1256,b,1259,Cb);
+      gq(a,BY-69,b,BY-45,W);gq(a,BY-45,b,BY+45,St);gq(a,BY+45,b,BY+69,W);
+      ctx.beginPath();for(let x=Math.ceil(a/64)*64;x<b;x+=64){seg(x,1208,x+34,1208);seg(x,BY,x+34,BY);}ctx.lineWidth=3;ctx.strokeStyle='rgba(255,255,255,.8)';ctx.stroke();}},null);
+  for(let k=0;k<90;k++){const x=-2600+ro()*5400,y=-2600+ro()*5400;if(onPlate(x,y,40)||sea(x,y))continue;gnd(()=>blob(x,y,34,14,th.grass2),x,y,60);}
+  let n=0;
+  for(let gx=-2560;gx<2700;gx+=SZ)for(let gy=-2560;gy<2700;gy+=SZ){
+    const o={x:gx+10,y:gy+10,w:SZ-20,d:SZ-20};
+    if(o.x+o.w>P0.x0-14&&o.x<P0.x1+14&&o.y+o.d>P0.y0-14&&o.y<P0.y1+14)continue;
+    if([[1120,1295],[BY-82,BY+82]].some(([a,b])=>o.y<b&&o.y+o.d>a))continue;
+    if(sea(o.x+o.w/2,o.y)||sea(o.x+o.w/2,o.y+o.d))continue;
+    if(taken.some(([x,y])=>x>o.x-40&&x<o.x+o.w+40&&y>o.y-40&&y<o.y+o.d+40))continue;
+    const t=ro();
+    if(t<0.6)distBuild(c,o,n++,B,add,gnd,ro,th);
+    else if(t<0.88){const m=2+Math.floor(ro()*3);for(let j=0;j<m;j++){const x=o.x+14+ro()*(o.w-28),y=o.y+14+ro()*(o.d-28),q=ro();add(x,y,()=>cityTree(c,x,y,q,th));}}
+  }
 }
 
 /* =========================================================
